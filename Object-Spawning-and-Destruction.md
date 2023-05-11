@@ -1,8 +1,6 @@
-# Object Spawning and Destruction
-
 To enable object spawning and destruction during runtime, you must set the spawn_and_destroy_objects_rate parameter in the [config file](https://github.com/HoangGiang93/mujoco_sim/wiki/1.-Launch-a-robot#2-customize-the-ros-parameters) to a value greater than zero. This parameter determines the rate at which the spawning and destruction operations occur. When these operations are triggered, mujoco_sim requires a short amount of time (below a millisecond) to load the new scene with the updated objects and their current states. It is important to note that if there are numerous requests simultaneously, it may significantly slow down the software. Additionally, when a spawning and destruction request is received for the same object at the same time, it is more efficient to perform no action. Therefore, it is beneficial to merge multiple requests and process them at a certain rate for optimal performance.
 
-## Object Spawning
+# Object Spawning
 
 Spawning an object can be done either as a primitive shape (such as a cube, sphere, or cylinder), a mesh or a custom object. It is highly recommended to spawn objects as primitives whenever possible, as primitives tend to exhibit better collision and friction behavior compared to custom meshes.
 
@@ -38,11 +36,11 @@ It is important to ensure that the `size` and `rgba` parameters are set correctl
 
 The `SpawnObject` request is an array, allowing you to spawn multiple objects simultaneously with a single call. The `SpawnObject` response is an array that contains the names of the objects that have been successfully spawned.
 
-### Spawn an object as a primitive shape
+## Spawn an object as a primitive shape
 
 When the parameter type is set to 0, 1, or 2, it allows you to specify the object as a Cube, Sphere, or Cylinder, respectively. In such cases, the mesh parameter will be disregarded as the object will be represented by the corresponding primitive shape.
 
-### Spawn an object as a mesh
+## Spawn an object as a mesh
 
 When the parameter type is set to 3, the mesh for the object will be determined by the value provided in the mesh parameter within the request. The mesh parameter should specify the path to the mesh file, which can be either a relative path or an absolute path.
 
@@ -50,11 +48,11 @@ For relative paths, if the path does not begin with a slash (/), it will be rela
 
 Currently, MuJoCo only supports objects in STL (Stereolithography) or OBJ (Wavefront OBJ) formats.
 
-### Spawn an object as a custom object
+## Spawn an object as a custom object
 
 A custom object, whether it is a rigid body or a rigid multi-body object, must be written in MJCF (MuJoCo XML Configuration) format. The file should have the .xml extension to be recognized by mujoco_sim.
 
-## Object Destruction
+# Object Destruction
 
 Every object has a name, to request the destruction of an object, you can use the following call, providing the name of the object that needs to be destroyed:
 ```
