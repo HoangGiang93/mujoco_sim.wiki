@@ -61,3 +61,14 @@ rosservice call /mujoco/destroy_objects "names:
 ```
 
 The response of the object destruction service call provides the object state of the object at the moment it is destroyed. This can facilitate the transition between different physics engines when an object is destroyed in one world and subsequently spawned in another world.
+
+# Examples:
+In the `script` directory, you can find various tests related to object spawning and destruction. Here is an example of such a test:
+
+```
+roslaunch mujoco_sim mujoco_sim.launch
+rosrun mujoco_sim test_spawn_and_destroy.py
+```
+
+[Example](https://github.com/HoangGiang93/mujoco_sim/assets/64316740/3872b289-7291-4b26-9ea9-d6911aed68e9)
+
